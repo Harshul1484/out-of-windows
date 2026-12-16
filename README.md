@@ -229,6 +229,7 @@ gh attestation verify .\oow-0.1.0-windows-amd64.zip --repo Harshul1484/out-of-wi
 ```
 
 How releases are built, what gets signed and who approves it: [code signing policy](docs/CODE_SIGNING.md).
+What oow reads, stores and never sends: [privacy policy](docs/PRIVACY.md).
 
 ### Update and uninstall
 

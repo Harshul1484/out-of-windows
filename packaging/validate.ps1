@@ -105,6 +105,8 @@ if (@($files | Where-Object { -not (Test-Path -LiteralPath $_) }).Count -eq 0) {
         Expect ((Get-Prop $locDoc 'ManifestType') -ceq 'defaultLocale') "winget $($names[2]): ManifestType is not defaultLocale"
         Expect ((Get-Prop $verDoc 'DefaultLocale') -ceq 'en-US' -and (Get-Prop $locDoc 'PackageLocale') -ceq 'en-US') 'winget: DefaultLocale and PackageLocale must both be en-US'
         Expect ((Get-Prop $locDoc 'Publisher') -ceq $wingetPublisher) "winget: Publisher is '$(Get-Prop $locDoc 'Publisher')', expected $wingetPublisher"
+        # winget policy 1.5.1: oow stores local history, so the manifest links its privacy policy.
+        Expect ((Get-Prop $locDoc 'PrivacyUrl') -ceq 'https://github.com/Harshul1484/out-of-windows/blob/main/docs/PRIVACY.md') 'winget: PrivacyUrl must link docs/PRIVACY.md'
         Expect ((Get-Prop $locDoc 'ReleaseNotesUrl') -ceq "https://github.com/Harshul1484/out-of-windows/releases/tag/v$Version") "winget: ReleaseNotesUrl does not point at v$Version"
         Expect ((Get-Prop $instDoc 'InstallerType') -ceq 'zip' -and (Get-Prop $instDoc 'NestedInstallerType') -ceq 'portable') 'winget: expected a zip with a portable nested installer'
         $nested = @(Get-Prop $instDoc 'NestedInstallerFiles')

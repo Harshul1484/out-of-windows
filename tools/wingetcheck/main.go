@@ -24,10 +24,10 @@ import (
 )
 
 // schemaCommit is the microsoft/winget-cli commit the schemas are read from:
-// the last change to schemas/JSON/manifests/v1.10.0 (the version the
+// the last change to schemas/JSON/manifests/v1.28.0 (the version the
 // templates in packaging/winget declare). A template that moves to a newer
 // manifest version needs a commit that contains that version's schemas.
-const schemaCommit = "b49f784e4b1d5bf2b8aa85dfbe3ba5d360b6be12"
+const schemaCommit = "dafe5e7795c6b36e2a8cea86aa9fddec898df795"
 
 var (
 	manifestTypes = map[string]bool{"version": true, "installer": true, "defaultLocale": true, "locale": true, "singleton": true}

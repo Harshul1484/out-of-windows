@@ -167,7 +167,8 @@ arrives.
 - `internal/testutil/`: test sandbox, deletion fence setup, fixtures, file locking.
 - `docs/SAFETY.md`: the safety model (design contract). `docs/ARCHITECTURE.md`,
   `docs/JSON.md` (output schemas), `docs/ROADMAP.md`, `docs/RELEASING.md` (release checklist),
-  `docs/DEFENDER.md` (false positives and submissions).
+  `docs/DEFENDER.md` (false positives and submissions), `docs/PRIVACY.md` (privacy policy, linked
+  as the winget `PrivacyUrl`; update it when oow reads, stores or sends anything new).
 - `SECURITY.md`: vulnerability reporting policy. `SECURITY_AUDIT.md`: security review notes.
 - `scripts/ci/`: CI-only scripts (`e2e-real.ps1` performs a real cleanup and refuses to run
   outside CI; `check-exe-metadata.ps1` checks the embedded version information and manifest).

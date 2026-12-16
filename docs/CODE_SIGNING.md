@@ -31,8 +31,9 @@ merged; a change is never signed without that review.
 `oow` does not transfer any information to other networked systems unless the user
 specifically asks for it: `oow update` contacts the GitHub API to look for and download a
 release, and `oow doctor` reads the local network adapter configuration without sending
-anything. There is no telemetry, no crash reporting and no background service. See
-[SECURITY_AUDIT.md](../SECURITY_AUDIT.md) for what each command reads and changes.
+anything. There is no telemetry, no crash reporting and no background service. See the
+[privacy policy](PRIVACY.md), and [SECURITY_AUDIT.md](../SECURITY_AUDIT.md) for what each command
+reads and changes.
 
 ## Verifying a download
 
