@@ -126,6 +126,8 @@ if (@($files | Where-Object { -not (Test-Path -LiteralPath $_) }).Count -eq 0) {
         # 0x8A150028 is "succeeded with warnings": a winget client older than the manifest
         # version warns about the schema header. The JSON schemas above are the strict check.
         Expect ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq -1978335192) "winget validate failed (exit code $LASTEXITCODE)"
+        # GitHub's pwsh steps fail on the last native exit code, even an accepted one.
+        $global:LASTEXITCODE = 0
     } else {
         Write-Host 'winget is not installed here; the manifests were checked against the JSON schemas only.'
     }
