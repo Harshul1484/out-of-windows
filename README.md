@@ -246,8 +246,8 @@ The installer picks the build for your CPU, checks its SHA-256 against the relea
 download:
 
 ```powershell
-(Get-FileHash .\oow-0.1.0-windows-amd64.zip -Algorithm SHA256).Hash   # compare with SHA256SUMS
-gh attestation verify .\oow-0.1.0-windows-amd64.zip --repo Harshul1484/out-of-windows
+(Get-FileHash .\oow-0.2.0-windows-amd64.zip -Algorithm SHA256).Hash   # compare with SHA256SUMS
+gh attestation verify .\oow-0.2.0-windows-amd64.zip --repo Harshul1484/out-of-windows
 ```
 
 > [!NOTE]
@@ -297,6 +297,9 @@ oow analyze            # explore a drive interactively
 oow doctor             # a health check that changes nothing
 oow history            # what previous runs removed
 ```
+
+No terminal needed: double-click `oow.exe` and the home screen opens; after each task you
+return to it, and **q** closes the window.
 
 ## Usage
 
@@ -397,7 +400,7 @@ which and why. It is not a "PC optimizer", a registry editor or a background ser
 
 ## Roadmap
 
-**Available now (v0.1.0):** everything above.
+**Available now (v0.2.0):** everything above.
 
 **Planned:** the winget package ([#13](https://github.com/Harshul1484/out-of-windows/issues/13), in review)
 and code-signed releases ([#15](https://github.com/Harshul1484/out-of-windows/issues/15)).
