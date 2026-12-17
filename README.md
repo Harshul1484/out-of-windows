@@ -172,6 +172,28 @@ After    oow clean --yes           Removed      29 items, 22 empty folders
 Kept automatically in the same run: 2 temp files changed in the last 24 hours, 2 sensitive files
 and 1 junction. `oow history` lists every run afterwards.
 
+## How it compares
+
+People often ask whether `oow` is a tool they already know. Short answers:
+
+- **Disk analyzers** (WizTree, WinDirStat, TreeSize). `oow analyze` does the same job in the
+  terminal: folders by size, the largest files, and the Recycle Bin for what you pick. Run as
+  administrator, WizTree reads the drive's file table directly and scans a whole drive faster;
+  `oow` needs no administrator rights. To only see what fills a disk, any of them is fine.
+- **Cleaners** (BleachBit, CCleaner). `oow clean` removes only reviewed caches and temp folders,
+  each listed with what it removes and why that is safe, and skips an app's cache while the app
+  runs. It never touches the registry, browser history, cookies or passwords.
+- **Uninstallers** (Revo Uninstaller, Bulk Crap Uninstaller). Like them, `oow uninstall` runs the
+  app's own uninstaller first, then looks for leftovers. A leftover needs exact evidence, and it
+  goes to the Recycle Bin.
+- **RAM cleaners and "PC boosters".** `oow` has none, on purpose: Windows manages memory itself,
+  and forcing cached data out of RAM only makes programs slower to open.
+  `oow processes --sort memory` shows what uses memory, and `oow startup` stops apps from
+  starting with Windows.
+
+What `oow` adds is these jobs in one free, open-source tool, with the same preview, confirmation
+and history for everything it changes.
+
 ## Safe by design
 
 `oow` deletes files on real machines, so it follows **Discover → Explain → Confirm → Act →
@@ -227,6 +249,12 @@ download:
 (Get-FileHash .\oow-0.1.0-windows-amd64.zip -Algorithm SHA256).Hash   # compare with SHA256SUMS
 gh attestation verify .\oow-0.1.0-windows-amd64.zip --repo Harshul1484/out-of-windows
 ```
+
+> [!NOTE]
+> **"Windows protected your PC."** Releases are not code-signed yet
+> ([#15](https://github.com/Harshul1484/out-of-windows/issues/15)), so SmartScreen may warn when
+> you run a downloaded `oow.exe`. Check its SHA-256 as shown above, then choose **More info →
+> Run anyway**. The PowerShell installer and the package managers check the SHA-256 for you.
 
 How releases are built, what gets signed and who approves it: [code signing policy](docs/CODE_SIGNING.md).
 What oow reads, stores and never sends: [privacy policy](docs/PRIVACY.md).
