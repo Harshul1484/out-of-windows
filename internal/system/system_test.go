@@ -12,6 +12,14 @@ import (
 // Read-only queries of the real system; run on CI or with
 // OOW_TEST_REAL_SYSTEM=1.
 
+// go test shares its console with the test binary (or CI gives it none), so
+// a test never owns one; only a double-clicked oow.exe does.
+func TestOwnsConsoleUnderGoTest(t *testing.T) {
+	if system.OwnsConsole() {
+		t.Fatal("OwnsConsole() = true for a binary started by go test")
+	}
+}
+
 func TestOSInfo(t *testing.T) {
 	testutil.SkipUnlessRealSystem(t)
 	o := system.OS()

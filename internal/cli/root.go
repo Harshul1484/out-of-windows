@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bufio"
 	"context"
 	"errors"
 	"fmt"
@@ -32,6 +33,24 @@ func Main() int {
 
 // Run executes the CLI. It is the entry point used by tests.
 func Run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) int {
+	for {
+		code, home := run(ctx, args, stdin, stdout, stderr)
+		// A double-clicked oow.exe has its own window, which would close on
+		// exit before the result could be read: return to the home screen
+		// instead, with a fresh App, until the user quits it.
+		if !home || ctx.Err() != nil || !system.OwnsConsole() {
+			return code
+		}
+		fmt.Fprint(stdout, "\n Press Enter to return to the menu.")
+		if _, err := bufio.NewReader(stdin).ReadString('\n'); err != nil {
+			return code
+		}
+	}
+}
+
+// run executes the CLI once and reports whether the home screen started a
+// command.
+func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) (int, bool) {
 	app := &App{In: stdin, Out: stdout, Err: stderr}
 	defer app.close()
 	root := newRootCmd(app)
@@ -41,7 +60,7 @@ func Run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	root.SetErr(stderr)
 	err := root.ExecuteContext(ctx)
 	if err == nil {
-		return ExitOK
+		return ExitOK, app.homeRan
 	}
 	code := ExitError
 	var ee *exitError
@@ -56,17 +75,17 @@ func Run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.
 	}
 	if code == ExitCancelled {
 		fmt.Fprintln(stderr, "\nCancelled. Nothing further was changed.")
-		return code
+		return code, app.homeRan
 	}
 	if ee != nil && ee.reported {
-		return code // the command already showed it (or wrote its JSON document)
+		return code, app.homeRan // the command already showed it (or wrote its JSON document)
 	}
 	if app.JSON {
 		_ = app.printJSON(map[string]any{"error": err.Error(), "exit_code": code})
 	} else {
 		fmt.Fprintf(stderr, "%s %s\n", ui.Err.Render("error:"), err)
 	}
-	return code
+	return code, app.homeRan
 }
 
 func newRootCmd(app *App) *cobra.Command {
@@ -189,6 +208,7 @@ func runHome(ctx context.Context, app *App, root *cobra.Command) error {
 	if err != nil || choice == "" {
 		return err
 	}
+	app.homeRan = true
 	args := strings.Fields(choice)
 	cmd, rest, err := root.Find(args)
 	if err != nil {

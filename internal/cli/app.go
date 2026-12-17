@@ -79,6 +79,7 @@ type App struct {
 	Guard       *safety.Guard
 	Elevated    bool
 	closeLog    func() error
+	homeRan     bool // the home screen started a command
 }
 
 // interactive reports whether we can prompt the user.

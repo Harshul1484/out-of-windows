@@ -81,10 +81,20 @@ func IsElevated() bool {
 }
 
 var (
-	kernel32                 = windows.NewLazySystemDLL("kernel32.dll")
-	procGlobalMemoryStatusEx = kernel32.NewProc("GlobalMemoryStatusEx")
-	procGetSystemTimes       = kernel32.NewProc("GetSystemTimes")
+	kernel32                  = windows.NewLazySystemDLL("kernel32.dll")
+	procGlobalMemoryStatusEx  = kernel32.NewProc("GlobalMemoryStatusEx")
+	procGetSystemTimes        = kernel32.NewProc("GetSystemTimes")
+	procGetConsoleProcessList = kernel32.NewProc("GetConsoleProcessList")
 )
+
+// OwnsConsole reports whether this process is the only one attached to its
+// console, as when it was started by a double-click in Explorer: the window
+// then closes as soon as the process exits.
+func OwnsConsole() bool {
+	var pids [2]uint32
+	n, _, _ := procGetConsoleProcessList.Call(uintptr(unsafe.Pointer(&pids[0])), uintptr(len(pids)))
+	return n == 1
+}
 
 type memoryStatusEx struct {
 	Length               uint32
